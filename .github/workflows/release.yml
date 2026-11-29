@@ -1,0 +1,52 @@
+name: Publish Python SDK to PyPI
+on:
+  push:
+    tags: ['v0.*']
+permissions:
+  contents: read
+concurrency:
+  group: python-sdk-pypi
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.11', cache: pip, cache-dependency-path: scripts/requirements-dev.txt}
+      - name: Verify immutable qualified source identity
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,tomllib
+          from pathlib import Path
+          record=json.load(open('orbitspace-release.json'))
+          project=tomllib.loads(Path('pyproject.toml').read_text())['project']
+          assert record['schema']=='orbitspace.python-sdk-source/v1' and record['package']==project['name']=='orbitspace-sdk'
+          assert record['version']==project['version'] and os.environ['RELEASE_TAG']=='v'+record['version']
+          assert all(hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest for name,digest in record['files'].items())
+          PY
+      - name: Install pinned SDK qualification tools
+        run: python -m pip install -r scripts/requirements-dev.txt
+      - name: Qualify minimum supported Python and build packages
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PYTHONDONTWRITEBYTECODE: '1'
+          SOURCE_DATE_EPOCH: '0'
+        run: sh scripts/qualify.sh
+      - name: Publish wheel and sdist with OIDC and attestations
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: ${{ runner.temp }}/python-sdk-dist/
+          attestations: true
+      - name: Verify actual public PyPI bytes
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python scripts/verify-public.py --dist "$RUNNER_TEMP/python-sdk-dist" --version "${RELEASE_TAG#v}"

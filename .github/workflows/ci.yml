@@ -1,0 +1,29 @@
+name: Python SDK qualification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: scripts/requirements-dev.txt
+      - run: python -m pip install -r scripts/requirements-dev.txt
+      - name: Qualify the public source package
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PYTHONDONTWRITEBYTECODE: '1'
+          SOURCE_DATE_EPOCH: '0'
+        run: sh scripts/qualify.sh

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orbitspace-sdk"
+version = "0.1.0"
+description = "OrbitSpace sync and async REST/SSE application SDK"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "OrbitSpace"}]
+dependencies = ["httpx>=0.28.1,<0.29", "attrs>=25.3,<27", "python-dateutil>=2.9,<3"]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only", "Typing :: Typed"]
+
+[project.urls]
+Homepage = "https://developer.orbitspace.dev/en/sdk/"
+Documentation = "https://docs.orbitspace.dev/en/developers/python-sdk/"
+Repository = "https://github.com/orbitmesh-official/orbitspace-python-sdk"
+Issues = "https://github.com/orbitmesh-official/orbitspace-python-sdk/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orbitspace"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "api", "tests", "scripts", "examples", "README.md", "LICENSE", "pyproject.toml"]
+exclude = ["scripts/publish.py", "scripts/export-public.py", "scripts/export-contract.py", "scripts/*_test.py", "scripts/verify-release.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

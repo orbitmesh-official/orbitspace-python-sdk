@@ -1,0 +1,150 @@
+from http import HTTPStatus
+from typing import Any
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...models.list_api_tokens_response import ListAPITokensResponse
+from ...models.problem_details import ProblemDetails
+from ...types import Response
+
+
+def _get_kwargs(
+    identity_id: str,
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/api/v1/service-accounts/{identity_id}/api-tokens".format(
+            identity_id=quote(str(identity_id), safe=""),
+        ),
+    }
+
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ListAPITokensResponse | ProblemDetails:
+    if response.status_code == 200:
+        response_200 = ListAPITokensResponse.from_dict(response.json())
+
+        return response_200
+
+    response_default = ProblemDetails.from_dict(response.json())
+
+    return response_default
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ListAPITokensResponse | ProblemDetails]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    identity_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Response[ListAPITokensResponse | ProblemDetails]:
+    """
+    Args:
+        identity_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ListAPITokensResponse | ProblemDetails]
+    """
+
+    kwargs = _get_kwargs(
+        identity_id=identity_id,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    identity_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> ListAPITokensResponse | ProblemDetails | None:
+    """
+    Args:
+        identity_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ListAPITokensResponse | ProblemDetails
+    """
+
+    return sync_detailed(
+        identity_id=identity_id,
+        client=client,
+    ).parsed
+
+
+async def asyncio_detailed(
+    identity_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Response[ListAPITokensResponse | ProblemDetails]:
+    """
+    Args:
+        identity_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ListAPITokensResponse | ProblemDetails]
+    """
+
+    kwargs = _get_kwargs(
+        identity_id=identity_id,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    identity_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> ListAPITokensResponse | ProblemDetails | None:
+    """
+    Args:
+        identity_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ListAPITokensResponse | ProblemDetails
+    """
+
+    return (
+        await asyncio_detailed(
+            identity_id=identity_id,
+            client=client,
+        )
+    ).parsed
