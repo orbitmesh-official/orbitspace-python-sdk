@@ -2,8 +2,8 @@
 
 Python 3.11+ application backend SDK with synchronous and asynchronous clients,
 330 typed REST operations, OAuth, explicit Task interaction, SSE recovery and
-verified downloads. Source version **0.1.0**; **not yet published to PyPI**.
-Do not infer public availability from this version declaration.
+verified downloads. Package: **orbitspace-sdk**; import namespace: **orbitspace**.
+Requires Python **3.11 or later**.
 
 | Documentation / 开发文档 | English | 中文 |
 | --- | --- | --- |
@@ -12,11 +12,24 @@ Do not infer public availability from this version declaration.
 | API reference / API 参考 | [Public REST API](https://developer.orbitspace.dev/en/reference/tasks/) | [公开 REST API](https://developer.orbitspace.dev/zh-CN/reference/tasks/) |
 | Authentication / 认证 | [API Tokens & OAuth](https://docs.orbitspace.dev/en/integrations/authentication/) | [API Token 与 OAuth](https://docs.orbitspace.dev/zh-CN/integrations/authentication/) |
 
+## Install a published release
+
+Install version **0.1.0** after it is available on
+[PyPI](https://pypi.org/project/orbitspace-sdk/):
+
+```sh
+python -m pip install orbitspace-sdk==0.1.0
+```
+
+During initial publication or when working with an unreleased checkout, use the
+source installation below. A version declared in the source tree alone does not
+prove that its PyPI release has completed.
+
 ## Build from source
 
 The SDK-only public distribution repository is
 [orbitspace-python-sdk](https://github.com/orbitmesh-official/orbitspace-python-sdk).
-Install the source preview from the public repository using Python 3.11+ and
+Install from the public repository using Python 3.11+ and
 a dedicated virtual environment:
 
 ```sh
@@ -28,8 +41,8 @@ python -m pip install .
 ```
 
 Consumers import `orbitspace`. They do not need a generator, protobuf, Buf or
-an application framework. PyPI Trusted Publishing setup and the first release
-are pending; no public `pip install orbitspace-sdk` claim is made yet.
+an application framework. Tagged releases are published through GitHub OIDC
+Trusted Publishing; consumers do not need PyPI publishing credentials.
 
 ## Sync and async clients
 
