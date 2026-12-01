@@ -24,6 +24,7 @@ class Team:
         created_at (datetime.datetime | Unset):
         archived_at (datetime.datetime | Unset):
         role (str | Unset):
+        slug (str | Unset):
     """
 
     id: str | Unset = UNSET
@@ -33,6 +34,7 @@ class Team:
     created_at: datetime.datetime | Unset = UNSET
     archived_at: datetime.datetime | Unset = UNSET
     role: str | Unset = UNSET
+    slug: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,6 +56,8 @@ class Team:
 
         role = self.role
 
+        slug = self.slug
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -71,6 +75,8 @@ class Team:
             field_dict["archived_at"] = archived_at
         if role is not UNSET:
             field_dict["role"] = role
+        if slug is not UNSET:
+            field_dict["slug"] = slug
 
         return field_dict
 
@@ -101,6 +107,8 @@ class Team:
 
         role = d.pop("role", UNSET)
 
+        slug = d.pop("slug", UNSET)
+
         team = cls(
             id=id,
             name=name,
@@ -109,6 +117,7 @@ class Team:
             created_at=created_at,
             archived_at=archived_at,
             role=role,
+            slug=slug,
         )
 
         team.additional_properties = d

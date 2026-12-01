@@ -21,6 +21,8 @@ class TenantAccess:
         role (str | Unset):
         membership_id (str | Unset):
         permissions (list[str] | Unset):
+        slug (str | Unset): Globally unique short identifier; name is a non-unique display name. API resource references
+            continue to use id (UUID).
     """
 
     id: str | Unset = UNSET
@@ -29,6 +31,7 @@ class TenantAccess:
     role: str | Unset = UNSET
     membership_id: str | Unset = UNSET
     permissions: list[str] | Unset = UNSET
+    slug: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,6 +49,8 @@ class TenantAccess:
         if not isinstance(self.permissions, Unset):
             permissions = self.permissions
 
+        slug = self.slug
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -61,6 +66,8 @@ class TenantAccess:
             field_dict["membership_id"] = membership_id
         if permissions is not UNSET:
             field_dict["permissions"] = permissions
+        if slug is not UNSET:
+            field_dict["slug"] = slug
 
         return field_dict
 
@@ -79,6 +86,8 @@ class TenantAccess:
 
         permissions = cast(list[str], d.pop("permissions", UNSET))
 
+        slug = d.pop("slug", UNSET)
+
         tenant_access = cls(
             id=id,
             name=name,
@@ -86,6 +95,7 @@ class TenantAccess:
             role=role,
             membership_id=membership_id,
             permissions=permissions,
+            slug=slug,
         )
 
         tenant_access.additional_properties = d

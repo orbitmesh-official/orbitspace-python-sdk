@@ -207,19 +207,32 @@ class AsyncTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_oauth_missing_expiry_invalidation_and_private_key_jwt(self):
         calls=[];assertions=[]
+        stale_started=asyncio.Event();release_stale=asyncio.Event()
         async def handler(r):
-            calls.append(r);await asyncio.sleep(.01)
-            return httpx.Response(200,json={'access_token':'token-'+str(len(calls)),'token_type':'Bearer'})
+            calls.append(r)
+            sequence=len(calls)
+            if sequence==3:
+                stale_started.set()
+                await release_stale.wait()
+            return httpx.Response(200,json={'access_token':'token-'+str(sequence),'token_type':'Bearer'})
         provider=ClientCredentials('https://issuer.invalid/token','client',method='private_key_jwt',assertion=lambda audience:assertions.append(audience) or 'signed-jwt',transport=httpx.MockTransport(handler))
-        self.assertEqual(await provider.token(),'token-1')
-        self.assertEqual(await provider.token(),'token-2')
-        first=asyncio.create_task(provider.token());await asyncio.sleep(.002);provider.invalidate()
-        second=asyncio.create_task(provider.token())
-        self.assertEqual(await first,await second)
-        self.assertEqual(assertions,['https://issuer.invalid/token']*4)
-        self.assertNotIn('authorization',calls[0].headers)
-        self.assertIn(b'client_assertion=signed-jwt',calls[0].content)
-        await provider.aclose()
+        try:
+            self.assertEqual(await provider.token(),'token-1')
+            self.assertEqual(await provider.token(),'token-2')
+            first=asyncio.create_task(provider.token())
+            await asyncio.wait_for(stale_started.wait(),20)
+            provider.invalidate()
+            # Complete the current generation before the stale response. Tokens
+            # without expires_in must not be reused after issuance completes.
+            self.assertEqual(await provider.token(),'token-4')
+            release_stale.set()
+            self.assertEqual(await first,'token-5')
+            self.assertEqual(assertions,['https://issuer.invalid/token']*5)
+            self.assertNotIn('authorization',calls[0].headers)
+            self.assertIn(b'client_assertion=signed-jwt',calls[0].content)
+        finally:
+            release_stale.set()
+            await provider.aclose()
 
     async def test_artifact_download_credentials_hash_atomicity_and_redaction(self):
         payload=b'hello';checksum=hashlib.sha256(payload).hexdigest();seen=[]

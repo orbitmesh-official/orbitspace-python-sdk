@@ -18,11 +18,13 @@ class UpdateTeamRequest:
         name (str | Unset):
         description (str | Unset):
         locale (str | Unset):
+        slug (str | Unset):
     """
 
     name: str | Unset = UNSET
     description: str | Unset = UNSET
     locale: str | Unset = UNSET
+    slug: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +33,8 @@ class UpdateTeamRequest:
         description = self.description
 
         locale = self.locale
+
+        slug = self.slug
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +45,8 @@ class UpdateTeamRequest:
             field_dict["description"] = description
         if locale is not UNSET:
             field_dict["locale"] = locale
+        if slug is not UNSET:
+            field_dict["slug"] = slug
 
         return field_dict
 
@@ -53,10 +59,13 @@ class UpdateTeamRequest:
 
         locale = d.pop("locale", UNSET)
 
+        slug = d.pop("slug", UNSET)
+
         update_team_request = cls(
             name=name,
             description=description,
             locale=locale,
+            slug=slug,
         )
 
         update_team_request.additional_properties = d
