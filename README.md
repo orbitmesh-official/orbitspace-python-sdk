@@ -14,11 +14,11 @@ Requires Python **3.11 or later**.
 
 ## Install a published release
 
-Install version **0.2.0** after it is available on
+Install version **0.3.0** after it is available on
 [PyPI](https://pypi.org/project/orbitspace-sdk/):
 
 ```sh
-python -m pip install orbitspace-sdk==0.2.0
+python -m pip install orbitspace-sdk==0.3.0
 ```
 
 During initial publication or when working with an unreleased checkout, use the

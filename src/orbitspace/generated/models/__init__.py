@@ -81,6 +81,16 @@ from .change_password_request import ChangePasswordRequest
 from .change_password_response import ChangePasswordResponse
 from .channel_access import ChannelAccess
 from .client_application_metrics import ClientApplicationMetrics
+from .commercial_consumption_record import CommercialConsumptionRecord
+from .commercial_dimension import CommercialDimension
+from .commercial_execution_record import CommercialExecutionRecord
+from .commercial_limit import CommercialLimit
+from .commercial_status import CommercialStatus
+from .commercial_status_current import CommercialStatusCurrent
+from .commercial_status_dimensions import CommercialStatusDimensions
+from .commercial_status_limits import CommercialStatusLimits
+from .commercial_status_reserved import CommercialStatusReserved
+from .commercial_status_sources import CommercialStatusSources
 from .complete_mcpo_auth_request import CompleteMCPOAuthRequest
 from .control_goal_experience_request import ControlGoalExperienceRequest
 from .conversation_settings import ConversationSettings
@@ -229,6 +239,7 @@ from .list_automation_occurrences_response import ListAutomationOccurrencesRespo
 from .list_automation_sources_response import ListAutomationSourcesResponse
 from .list_automations_response import ListAutomationsResponse
 from .list_channel_access_response import ListChannelAccessResponse
+from .list_commercial_executions_response import ListCommercialExecutionsResponse
 from .list_custom_roles_response import ListCustomRolesResponse
 from .list_edge_resource_handles_response import ListEdgeResourceHandlesResponse
 from .list_environment_versions_response import ListEnvironmentVersionsResponse
@@ -677,6 +688,16 @@ __all__ = (
     "ChangePasswordResponse",
     "ChannelAccess",
     "ClientApplicationMetrics",
+    "CommercialConsumptionRecord",
+    "CommercialDimension",
+    "CommercialExecutionRecord",
+    "CommercialLimit",
+    "CommercialStatus",
+    "CommercialStatusCurrent",
+    "CommercialStatusDimensions",
+    "CommercialStatusLimits",
+    "CommercialStatusReserved",
+    "CommercialStatusSources",
     "CompleteMCPOAuthRequest",
     "ControlGoalExperienceRequest",
     "ConversationSettings",
@@ -813,6 +834,7 @@ __all__ = (
     "ListAutomationSourcesResponse",
     "ListAutomationsResponse",
     "ListChannelAccessResponse",
+    "ListCommercialExecutionsResponse",
     "ListCustomRolesResponse",
     "ListEdgeResourceHandlesResponse",
     "ListEnvironmentsResponse",

@@ -24,6 +24,10 @@ with tarfile.open(source) as archive:
     assert any(v.endswith('/examples/task.py') for v in names)
 with tempfile.TemporaryDirectory(prefix='orbitspace-python-consumer-',dir=os.environ.get('TMPDIR')) as directory:
     directory=Path(directory)
+    # Compare the installed package with the admitted source contract, including
+    # operation identities, methods and paths; API additions need no magic count.
+    expected=directory/'expected-contract.json'
+    expected.write_text((sdk/'api/public-contract.json').read_text())
     subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--no-deps','--target',str(directory/'site'),str(wheel)],check=True)
     script='''import sys,json
 from pathlib import Path
@@ -32,13 +36,15 @@ import orbitspace
 from orbitspace import OrbitSpaceClient,AsyncOrbitSpaceClient,models,UNSET
 from orbitspace.client import OPERATIONS
 assert str(Path(orbitspace.__file__).resolve()).startswith(str(Path(sys.argv[1]).resolve()))
-assert len(OPERATIONS)==330
+expected=json.loads(Path(sys.argv[2]).read_text())['operations']
+assert len({op['operationId'] for op in expected}) == len(expected)
+assert OPERATIONS == {op['operationId']:op for op in expected}
 assert models.ReplyTaskInputRequestRequest(response=None).to_dict()['response'] is None
 assert 'response' not in models.ReplyTaskInputRequestRequest().to_dict()
 for op in OPERATIONS: assert op
 print('Independent installed Python SDK imports, public admission and wire values passed')
 '''
-    subprocess.run([sys.executable,'-I','-c',script,str(directory/'site')],cwd=directory,check=True)
+    subprocess.run([sys.executable,'-I','-c',script,str(directory/'site'),str(expected)],cwd=directory,check=True)
     # Compile the shipped example against the installed package without executing a Task.
     example=(sdk/'examples/task.py').read_text()
     compile(example,'task.py','exec')
