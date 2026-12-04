@@ -41,8 +41,7 @@ python -m pip install .
 ```
 
 Consumers import `orbitspace`. They do not need a generator, protobuf, Buf or
-an application framework. Tagged releases are published through GitHub OIDC
-Trusted Publishing; consumers do not need PyPI publishing credentials.
+an application framework.
 
 ## Sync and async clients
 
