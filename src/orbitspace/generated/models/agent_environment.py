@@ -25,6 +25,7 @@ class AgentEnvironment:
         updated_at (datetime.datetime | Unset):
         archived_at (datetime.datetime | Unset):
         policy_scope_id (str | Unset):
+        display_name (str | Unset): Editable display name; the resource ID and original name remain stable.
     """
 
     id: str | Unset = UNSET
@@ -35,6 +36,7 @@ class AgentEnvironment:
     updated_at: datetime.datetime | Unset = UNSET
     archived_at: datetime.datetime | Unset = UNSET
     policy_scope_id: str | Unset = UNSET
+    display_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,6 +62,8 @@ class AgentEnvironment:
 
         policy_scope_id = self.policy_scope_id
 
+        display_name = self.display_name
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -79,6 +83,8 @@ class AgentEnvironment:
             field_dict["archived_at"] = archived_at
         if policy_scope_id is not UNSET:
             field_dict["policy_scope_id"] = policy_scope_id
+        if display_name is not UNSET:
+            field_dict["display_name"] = display_name
 
         return field_dict
 
@@ -116,6 +122,8 @@ class AgentEnvironment:
 
         policy_scope_id = d.pop("policy_scope_id", UNSET)
 
+        display_name = d.pop("display_name", UNSET)
+
         agent_environment = cls(
             id=id,
             tenant_id=tenant_id,
@@ -125,6 +133,7 @@ class AgentEnvironment:
             updated_at=updated_at,
             archived_at=archived_at,
             policy_scope_id=policy_scope_id,
+            display_name=display_name,
         )
 
         agent_environment.additional_properties = d

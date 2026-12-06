@@ -584,8 +584,10 @@ from .test_model_allocation_request import TestModelAllocationRequest
 from .test_webhook_subscription_request import TestWebhookSubscriptionRequest
 from .transfer_team_ownership_request import TransferTeamOwnershipRequest
 from .update_account_request import UpdateAccountRequest
+from .update_agent_request import UpdateAgentRequest
 from .update_conversation_settings_request import UpdateConversationSettingsRequest
 from .update_custom_role_request import UpdateCustomRoleRequest
+from .update_environment_request import UpdateEnvironmentRequest
 from .update_identity_provider_request import UpdateIdentityProviderRequest
 from .update_integration_client_request import UpdateIntegrationClientRequest
 from .update_mcp_health_request import UpdateMCPHealthRequest
@@ -1161,8 +1163,10 @@ __all__ = (
     "TestWebhookSubscriptionRequest",
     "TransferTeamOwnershipRequest",
     "UpdateAccountRequest",
+    "UpdateAgentRequest",
     "UpdateConversationSettingsRequest",
     "UpdateCustomRoleRequest",
+    "UpdateEnvironmentRequest",
     "UpdateIdentityProviderRequest",
     "UpdateIntegrationClientRequest",
     "UpdateMCPHealthRequest",

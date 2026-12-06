@@ -17,16 +17,20 @@ class CreateAgentRequest:
     Attributes:
         name (str | Unset):
         policy_scope_id (str | Unset):
+        display_name (str | Unset):
     """
 
     name: str | Unset = UNSET
     policy_scope_id: str | Unset = UNSET
+    display_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
         policy_scope_id = self.policy_scope_id
+
+        display_name = self.display_name
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,6 +39,8 @@ class CreateAgentRequest:
             field_dict["name"] = name
         if policy_scope_id is not UNSET:
             field_dict["policy_scope_id"] = policy_scope_id
+        if display_name is not UNSET:
+            field_dict["display_name"] = display_name
 
         return field_dict
 
@@ -45,9 +51,12 @@ class CreateAgentRequest:
 
         policy_scope_id = d.pop("policy_scope_id", UNSET)
 
+        display_name = d.pop("display_name", UNSET)
+
         create_agent_request = cls(
             name=name,
             policy_scope_id=policy_scope_id,
+            display_name=display_name,
         )
 
         create_agent_request.additional_properties = d
