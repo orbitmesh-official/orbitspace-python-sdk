@@ -13,6 +13,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.invoice_line_item import InvoiceLineItem
     from ..models.invoice_model_financials import InvoiceModelFinancials
+    from ..models.invoice_runtime_financials import InvoiceRuntimeFinancials
 
 
 T = TypeVar("T", bound="InvoiceExport")
@@ -42,6 +43,7 @@ class InvoiceExport:
         created_at (datetime.datetime | Unset):
         updated_at (datetime.datetime | Unset):
         model_financials (InvoiceModelFinancials | Unset):
+        runtime_financials (InvoiceRuntimeFinancials | Unset):
     """
 
     id: str | Unset = UNSET
@@ -64,6 +66,7 @@ class InvoiceExport:
     created_at: datetime.datetime | Unset = UNSET
     updated_at: datetime.datetime | Unset = UNSET
     model_financials: InvoiceModelFinancials | Unset = UNSET
+    runtime_financials: InvoiceRuntimeFinancials | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -130,6 +133,10 @@ class InvoiceExport:
         if not isinstance(self.model_financials, Unset):
             model_financials = self.model_financials.to_dict()
 
+        runtime_financials: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.runtime_financials, Unset):
+            runtime_financials = self.runtime_financials.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -173,6 +180,8 @@ class InvoiceExport:
             field_dict["updated_at"] = updated_at
         if model_financials is not UNSET:
             field_dict["model_financials"] = model_financials
+        if runtime_financials is not UNSET:
+            field_dict["runtime_financials"] = runtime_financials
 
         return field_dict
 
@@ -180,6 +189,7 @@ class InvoiceExport:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.invoice_line_item import InvoiceLineItem
         from ..models.invoice_model_financials import InvoiceModelFinancials
+        from ..models.invoice_runtime_financials import InvoiceRuntimeFinancials
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -274,6 +284,13 @@ class InvoiceExport:
         else:
             model_financials = InvoiceModelFinancials.from_dict(_model_financials)
 
+        _runtime_financials = d.pop("runtime_financials", UNSET)
+        runtime_financials: InvoiceRuntimeFinancials | Unset
+        if isinstance(_runtime_financials, Unset):
+            runtime_financials = UNSET
+        else:
+            runtime_financials = InvoiceRuntimeFinancials.from_dict(_runtime_financials)
+
         invoice_export = cls(
             id=id,
             tenant_id=tenant_id,
@@ -295,6 +312,7 @@ class InvoiceExport:
             created_at=created_at,
             updated_at=updated_at,
             model_financials=model_financials,
+            runtime_financials=runtime_financials,
         )
 
         invoice_export.additional_properties = d

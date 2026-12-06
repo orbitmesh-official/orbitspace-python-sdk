@@ -25,6 +25,7 @@ class InvoiceModelFinancials:
         totals (list[ModelFinancialCurrencyTotal] | Unset):
         legacy_usage_entry_count (str | Unset):
         complete (bool | Unset):
+        external_usage_entry_count (str | Unset):
     """
 
     schema_version: str | Unset = UNSET
@@ -33,6 +34,7 @@ class InvoiceModelFinancials:
     totals: list[ModelFinancialCurrencyTotal] | Unset = UNSET
     legacy_usage_entry_count: str | Unset = UNSET
     complete: bool | Unset = UNSET
+    external_usage_entry_count: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,6 +55,8 @@ class InvoiceModelFinancials:
 
         complete = self.complete
 
+        external_usage_entry_count = self.external_usage_entry_count
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -68,6 +72,8 @@ class InvoiceModelFinancials:
             field_dict["legacy_usage_entry_count"] = legacy_usage_entry_count
         if complete is not UNSET:
             field_dict["complete"] = complete
+        if external_usage_entry_count is not UNSET:
+            field_dict["external_usage_entry_count"] = external_usage_entry_count
 
         return field_dict
 
@@ -95,6 +101,8 @@ class InvoiceModelFinancials:
 
         complete = d.pop("complete", UNSET)
 
+        external_usage_entry_count = d.pop("external_usage_entry_count", UNSET)
+
         invoice_model_financials = cls(
             schema_version=schema_version,
             ledger_entry_count=ledger_entry_count,
@@ -102,6 +110,7 @@ class InvoiceModelFinancials:
             totals=totals,
             legacy_usage_entry_count=legacy_usage_entry_count,
             complete=complete,
+            external_usage_entry_count=external_usage_entry_count,
         )
 
         invoice_model_financials.additional_properties = d

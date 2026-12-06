@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.tenant_plan_summary import TenantPlanSummary
+
 
 T = TypeVar("T", bound="TenantAccess")
 
@@ -23,6 +27,7 @@ class TenantAccess:
         permissions (list[str] | Unset):
         slug (str | Unset): Globally unique short identifier; name is a non-unique display name. API resource references
             continue to use id (UUID).
+        plan (TenantPlanSummary | Unset): Read-only team navigation metadata. This does not grant billing authority.
     """
 
     id: str | Unset = UNSET
@@ -32,6 +37,7 @@ class TenantAccess:
     membership_id: str | Unset = UNSET
     permissions: list[str] | Unset = UNSET
     slug: str | Unset = UNSET
+    plan: TenantPlanSummary | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +57,10 @@ class TenantAccess:
 
         slug = self.slug
 
+        plan: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.plan, Unset):
+            plan = self.plan.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -68,11 +78,15 @@ class TenantAccess:
             field_dict["permissions"] = permissions
         if slug is not UNSET:
             field_dict["slug"] = slug
+        if plan is not UNSET:
+            field_dict["plan"] = plan
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.tenant_plan_summary import TenantPlanSummary
+
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -88,6 +102,13 @@ class TenantAccess:
 
         slug = d.pop("slug", UNSET)
 
+        _plan = d.pop("plan", UNSET)
+        plan: TenantPlanSummary | Unset
+        if isinstance(_plan, Unset):
+            plan = UNSET
+        else:
+            plan = TenantPlanSummary.from_dict(_plan)
+
         tenant_access = cls(
             id=id,
             name=name,
@@ -96,6 +117,7 @@ class TenantAccess:
             membership_id=membership_id,
             permissions=permissions,
             slug=slug,
+            plan=plan,
         )
 
         tenant_access.additional_properties = d

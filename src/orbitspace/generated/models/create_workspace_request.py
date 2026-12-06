@@ -18,11 +18,15 @@ class CreateWorkspaceRequest:
         policy_scope_id (str | Unset):
         name (str | Unset):
         description (str | Unset):
+        idempotency_key (str | Unset): Optional caller key, scoped to the authenticated tenant and creator.
+             Replaying the same content returns the original Workspace and Worktree.
+             Changing content under a used key returns a conflict.
     """
 
     policy_scope_id: str | Unset = UNSET
     name: str | Unset = UNSET
     description: str | Unset = UNSET
+    idempotency_key: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +35,8 @@ class CreateWorkspaceRequest:
         name = self.name
 
         description = self.description
+
+        idempotency_key = self.idempotency_key
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +47,8 @@ class CreateWorkspaceRequest:
             field_dict["name"] = name
         if description is not UNSET:
             field_dict["description"] = description
+        if idempotency_key is not UNSET:
+            field_dict["idempotency_key"] = idempotency_key
 
         return field_dict
 
@@ -53,10 +61,13 @@ class CreateWorkspaceRequest:
 
         description = d.pop("description", UNSET)
 
+        idempotency_key = d.pop("idempotency_key", UNSET)
+
         create_workspace_request = cls(
             policy_scope_id=policy_scope_id,
             name=name,
             description=description,
+            idempotency_key=idempotency_key,
         )
 
         create_workspace_request.additional_properties = d
