@@ -55,6 +55,9 @@ class CreateTaskRequest:
              Workers cannot supply this field; no implicit delegation inheritance.
         work_contract (WorkContract | Unset):
         cost_budget_currency (str | Unset): Optional assertion against the accepted charge price currency; never FX.
+        conversation_mode (str | Unset): Console conversation category: chat, work or build. Empty for legacy records.
+        source_conversation_id (str | Unset): Optional provenance only. Does not import history, permissions or files.
+        build_project_id (str | Unset): Root Build conversation shared by the project's independent threads.
     """
 
     agent_version_id: str | Unset = UNSET
@@ -78,6 +81,9 @@ class CreateTaskRequest:
     skill_invocations: list[str] | Unset = UNSET
     work_contract: WorkContract | Unset = UNSET
     cost_budget_currency: str | Unset = UNSET
+    conversation_mode: str | Unset = UNSET
+    source_conversation_id: str | Unset = UNSET
+    build_project_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -141,6 +147,12 @@ class CreateTaskRequest:
 
         cost_budget_currency = self.cost_budget_currency
 
+        conversation_mode = self.conversation_mode
+
+        source_conversation_id = self.source_conversation_id
+
+        build_project_id = self.build_project_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -186,6 +198,12 @@ class CreateTaskRequest:
             field_dict["work_contract"] = work_contract
         if cost_budget_currency is not UNSET:
             field_dict["cost_budget_currency"] = cost_budget_currency
+        if conversation_mode is not UNSET:
+            field_dict["conversation_mode"] = conversation_mode
+        if source_conversation_id is not UNSET:
+            field_dict["source_conversation_id"] = source_conversation_id
+        if build_project_id is not UNSET:
+            field_dict["build_project_id"] = build_project_id
 
         return field_dict
 
@@ -275,6 +293,12 @@ class CreateTaskRequest:
 
         cost_budget_currency = d.pop("cost_budget_currency", UNSET)
 
+        conversation_mode = d.pop("conversation_mode", UNSET)
+
+        source_conversation_id = d.pop("source_conversation_id", UNSET)
+
+        build_project_id = d.pop("build_project_id", UNSET)
+
         create_task_request = cls(
             agent_version_id=agent_version_id,
             workspace_id=workspace_id,
@@ -297,6 +321,9 @@ class CreateTaskRequest:
             skill_invocations=skill_invocations,
             work_contract=work_contract,
             cost_budget_currency=cost_budget_currency,
+            conversation_mode=conversation_mode,
+            source_conversation_id=source_conversation_id,
+            build_project_id=build_project_id,
         )
 
         create_task_request.additional_properties = d

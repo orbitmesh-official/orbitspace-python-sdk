@@ -90,6 +90,9 @@ class Task:
         cost_budget_microunits (str | Unset): Explicit Task ceiling covers all attempts and delegated descendants.
              Currency is fixed at admission from the accepted tenant-charge price.
         cost_budget_currency (str | Unset):
+        conversation_mode (str | Unset): Console conversation category: chat, work or build. Empty for legacy records.
+        source_conversation_id (str | Unset): Optional provenance only. Does not import history, permissions or files.
+        build_project_id (str | Unset): Root Build conversation shared by the project's independent threads.
     """
 
     id: str | Unset = UNSET
@@ -133,6 +136,9 @@ class Task:
     platform_operation: TaskPlatformOperation | Unset = UNSET
     cost_budget_microunits: str | Unset = UNSET
     cost_budget_currency: str | Unset = UNSET
+    conversation_mode: str | Unset = UNSET
+    source_conversation_id: str | Unset = UNSET
+    build_project_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -260,6 +266,12 @@ class Task:
 
         cost_budget_currency = self.cost_budget_currency
 
+        conversation_mode = self.conversation_mode
+
+        source_conversation_id = self.source_conversation_id
+
+        build_project_id = self.build_project_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -345,6 +357,12 @@ class Task:
             field_dict["cost_budget_microunits"] = cost_budget_microunits
         if cost_budget_currency is not UNSET:
             field_dict["cost_budget_currency"] = cost_budget_currency
+        if conversation_mode is not UNSET:
+            field_dict["conversation_mode"] = conversation_mode
+        if source_conversation_id is not UNSET:
+            field_dict["source_conversation_id"] = source_conversation_id
+        if build_project_id is not UNSET:
+            field_dict["build_project_id"] = build_project_id
 
         return field_dict
 
@@ -532,6 +550,12 @@ class Task:
 
         cost_budget_currency = d.pop("cost_budget_currency", UNSET)
 
+        conversation_mode = d.pop("conversation_mode", UNSET)
+
+        source_conversation_id = d.pop("source_conversation_id", UNSET)
+
+        build_project_id = d.pop("build_project_id", UNSET)
+
         task = cls(
             id=id,
             tenant_id=tenant_id,
@@ -574,6 +598,9 @@ class Task:
             platform_operation=platform_operation,
             cost_budget_microunits=cost_budget_microunits,
             cost_budget_currency=cost_budget_currency,
+            conversation_mode=conversation_mode,
+            source_conversation_id=source_conversation_id,
+            build_project_id=build_project_id,
         )
 
         task.additional_properties = d
